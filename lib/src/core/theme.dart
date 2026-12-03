@@ -43,6 +43,25 @@ class KipluoTokens {
   final Color track;
   final Color surface;
 
+  /// Contrast-safe fills for multi-part icons so inner strokes remain legible in Playful, Minimal, Mono, Light & Dark.
+  Color get iconAccent {
+    if (accent == line) return line.withValues(alpha: 0.14);
+    if (stroke <= 1.6) return accent.withValues(alpha: 0.22);
+    return surface.computeLuminance() < 0.25 ? Color.lerp(surface, accent, 0.30)! : accent;
+  }
+
+  Color get iconOk {
+    if (ok == line) return line.withValues(alpha: 0.14);
+    if (stroke <= 1.6) return ok.withValues(alpha: 0.22);
+    return Color.lerp(surface, ok, surface.computeLuminance() < 0.25 ? 0.28 : 0.36)!;
+  }
+
+  Color get iconBad {
+    if (bad == line) return line.withValues(alpha: 0.14);
+    if (stroke <= 1.6) return bad.withValues(alpha: 0.22);
+    return Color.lerp(surface, bad, surface.computeLuminance() < 0.25 ? 0.30 : 0.32)!;
+  }
+
   static KipluoTokens resolve(KipluoStyle style, Brightness brightness, ColorScheme scheme) {
     final dark = brightness == Brightness.dark;
     final fg = dark ? KipluoColors.inkDark : KipluoColors.ink;

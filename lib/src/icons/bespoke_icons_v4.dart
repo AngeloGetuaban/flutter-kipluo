@@ -1099,9 +1099,9 @@ class _BespokeV4Painter extends CustomPainter {
   Color? _fill(_BFill f) => switch (f) {
         _BFill.none => null,
         _BFill.surface => t.surface,
-        _BFill.accent => t.accent,
-        _BFill.ok => t.ok,
-        _BFill.bad => t.bad,
+        _BFill.accent => t.iconAccent,
+        _BFill.ok => t.iconOk,
+        _BFill.bad => t.iconBad,
         _BFill.line => t.line,
       };
 
@@ -1179,6 +1179,9 @@ class _BespokeV4Painter extends CustomPainter {
 
 class KTerminalCursorIcon extends _BespokeV4Widget {
   const KTerminalCursorIcon({super.key, super.size, super.label, super.onPressed, super.sound}) : super(slug: 'terminal-cursor-icon');
+}
+class KCloudSyncIcon extends _BespokeV4Widget {
+  const KCloudSyncIcon({super.key, super.size, super.label, super.onPressed, super.sound}) : super(slug: 'cloud-sync-icon');
 }
 class KApiPlugIcon extends _BespokeV4Widget {
   const KApiPlugIcon({super.key, super.size, super.label, super.onPressed, super.sound}) : super(slug: 'api-plug-icon');

@@ -36,39 +36,42 @@ class _VectorGlyphPainter extends CustomPainter {
   final Color color;
   final double strokeWidth;
 
-  static final Map<String, Path> _cache = {};
+  static final Map<String, ({Path stroke, Path fill})> _cache = {};
 
-  static Path _compiled(String commands) {
+  static ({Path stroke, Path fill}) _compiled(String commands) {
     return _cache.putIfAbsent(commands, () {
-      final path = Path();
+      final strokePath = Path();
+      final fillPath = Path();
       for (final raw in commands.split('|')) {
         if (raw.length < 3) continue;
         final kind = raw[0];
         final body = raw.substring(2);
         if (kind == 'p') {
-          _appendSvgPath(path, body);
+          _appendSvgPath(strokePath, body);
+        } else if (kind == 'f') {
+          _appendSvgPath(fillPath, body);
         } else {
           final nums = body.split(',').map((s) => double.tryParse(s) ?? 0).toList();
           if (kind == 'c' && nums.length >= 3) {
-            path.addOval(Rect.fromCircle(center: Offset(nums[0], nums[1]), radius: nums[2]));
+            strokePath.addOval(Rect.fromCircle(center: Offset(nums[0], nums[1]), radius: nums[2]));
           } else if (kind == 'e' && nums.length >= 4) {
-            path.addOval(Rect.fromCenter(center: Offset(nums[0], nums[1]), width: nums[2] * 2, height: nums[3] * 2));
+            strokePath.addOval(Rect.fromCenter(center: Offset(nums[0], nums[1]), width: nums[2] * 2, height: nums[3] * 2));
           } else if (kind == 'r' && nums.length >= 4) {
             final rx = nums.length >= 5 ? nums[4] : 0.0;
-            path.addRRect(RRect.fromRectAndRadius(Rect.fromLTWH(nums[0], nums[1], nums[2], nums[3]), Radius.circular(rx)));
+            strokePath.addRRect(RRect.fromRectAndRadius(Rect.fromLTWH(nums[0], nums[1], nums[2], nums[3]), Radius.circular(rx)));
           } else if (kind == 'l' && nums.length >= 4) {
-            path.moveTo(nums[0], nums[1]);
-            path.lineTo(nums[2], nums[3]);
+            strokePath.moveTo(nums[0], nums[1]);
+            strokePath.lineTo(nums[2], nums[3]);
           } else if ((kind == 'y' || kind == 'g') && nums.length >= 4) {
-            path.moveTo(nums[0], nums[1]);
+            strokePath.moveTo(nums[0], nums[1]);
             for (var i = 2; i + 1 < nums.length; i += 2) {
-              path.lineTo(nums[i], nums[i + 1]);
+              strokePath.lineTo(nums[i], nums[i + 1]);
             }
-            if (kind == 'g') path.close();
+            if (kind == 'g') strokePath.close();
           }
         }
       }
-      return path;
+      return (stroke: strokePath, fill: fillPath);
     });
   }
 
@@ -78,13 +81,21 @@ class _VectorGlyphPainter extends CustomPainter {
     final scale = size.width / 24.0;
     canvas.save();
     canvas.scale(scale, scale);
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = (strokeWidth / math.max(0.5, scale)).clamp(1.2, 2.8)
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    canvas.drawPath(compiled, paint);
+    if (!compiled.fill.getBounds().isEmpty) {
+      final fillPaint = Paint()
+        ..color = color
+        ..style = PaintingStyle.fill;
+      canvas.drawPath(compiled.fill, fillPaint);
+    }
+    if (!compiled.stroke.getBounds().isEmpty) {
+      final paint = Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = (strokeWidth / math.max(0.5, scale)).clamp(1.2, 2.8)
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round;
+      canvas.drawPath(compiled.stroke, paint);
+    }
     canvas.restore();
   }
 

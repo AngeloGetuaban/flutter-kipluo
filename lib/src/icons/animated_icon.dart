@@ -367,7 +367,7 @@ class _KipluoIconState extends State<KipluoIcon> with SingleTickerProviderStateM
               if (fx > 0.04)
                 CustomPaint(
                   size: Size.square(widget.size * 0.78),
-                  painter: _IconFxPainter(motion: widget.motion, fx: fx, color: t.accent),
+                  painter: _IconFxPainter(slug: widget.slug ?? widget.label, motion: widget.motion, fx: fx, color: t.accent),
                 ),
               Transform.translate(
                 offset: Offset(_s['x'], _s['y']),
@@ -396,7 +396,8 @@ class _KipluoIconState extends State<KipluoIcon> with SingleTickerProviderStateM
 }
 
 class _IconFxPainter extends CustomPainter {
-  _IconFxPainter({required this.motion, required this.fx, required this.color});
+  _IconFxPainter({required this.slug, required this.motion, required this.fx, required this.color});
+  final String slug;
   final KIconMotion motion;
   final double fx;
   final Color color;
@@ -404,57 +405,113 @@ class _IconFxPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
+    final s = slug.toLowerCase();
     final p = Paint()
-      ..color = color.withValues(alpha: fx)
+      ..color = color.withValues(alpha: fx * 0.85)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2
-      ..strokeCap = StrokeCap.round;
+      ..strokeWidth = 1.9
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final fill = Paint()
+      ..color = color.withValues(alpha: fx * 0.85)
+      ..style = PaintingStyle.fill;
+    final w = size.width;
+    final shift = (1 - fx) * 5.0;
 
-    switch (motion) {
-      case KIconMotion.ring:
-        for (final sign in [-1.0, 1.0]) {
-          canvas.drawArc(
-            Rect.fromCircle(center: c + Offset(sign * size.width * 0.2, 0), radius: size.width * (0.2 + (1 - fx) * 0.12)),
-            sign > 0 ? -0.7 : math.pi - 0.7,
-            1.4,
-            false,
-            p,
-          );
-        }
-      case KIconMotion.fly:
-      case KIconMotion.nudgeRight:
-      case KIconMotion.nudgeLeft:
-        final dir = motion == KIconMotion.nudgeLeft ? 1.0 : -1.0;
-        for (final dy in [-6.0, 0.0, 6.0]) {
-          canvas.drawLine(c + Offset(dir * 6, dy), c + Offset(dir * (14 + (1 - fx) * 8), dy), p);
-        }
-      case KIconMotion.snap:
-      case KIconMotion.orbit:
-      case KIconMotion.inflate:
-        canvas.drawCircle(c, size.width * (0.34 + (1 - fx) * 0.14), p);
-      case KIconMotion.heartbeat:
-      case KIconMotion.breathe:
-        canvas.drawCircle(c, size.width * (0.32 + (1 - fx) * 0.16), p);
-        canvas.drawCircle(c, size.width * (0.42 + (1 - fx) * 0.18), p..color = color.withValues(alpha: fx * 0.5));
-      case KIconMotion.stamp:
-        canvas.drawCircle(c, size.width * (0.30 + (1 - fx) * 0.16), p);
-        for (var i = 0; i < 8; i++) {
-          final a = i * math.pi / 4;
-          final r0 = size.width * 0.34;
-          final r1 = size.width * (0.48 + (1 - fx) * 0.14);
-          canvas.drawLine(c + Offset(math.cos(a) * r0, math.sin(a) * r0), c + Offset(math.cos(a) * r1, math.sin(a) * r1), p);
-        }
-      default:
-        canvas.drawCircle(c, size.width * (0.30 + (1 - fx) * 0.14), p..color = color.withValues(alpha: fx * 0.55));
-        for (var i = 0; i < 6; i++) {
-          final a = i * math.pi / 3;
-          final r0 = size.width * 0.34;
-          final r1 = size.width * (0.46 + (1 - fx) * 0.12);
-          canvas.drawLine(c + Offset(math.cos(a) * r0, math.sin(a) * r0), c + Offset(math.cos(a) * r1, math.sin(a) * r1), p..color = color.withValues(alpha: fx));
-        }
+    if (RegExp(r'rain|drizzle|hail').hasMatch(s)) {
+      for (final dx in [-w * 0.2, 0.0, w * 0.2]) {
+        canvas.drawLine(Offset(c.dx + dx, size.height * 0.72 + shift), Offset(c.dx + dx - 2, size.height * 0.86 + shift), p);
+      }
+      return;
     }
+    if (RegExp(r'droplet|drop|water|tear').hasMatch(s)) {
+      canvas.drawOval(Rect.fromCenter(center: Offset(c.dx, size.height * 0.84), width: w * (0.44 + (1 - fx) * 0.24), height: 5), p);
+      return;
+    }
+    if (RegExp(r'map-?pin|location|marker').hasMatch(s)) {
+      canvas.drawOval(Rect.fromCenter(center: Offset(c.dx, size.height * 0.86), width: w * (0.36 + (1 - fx) * 0.18), height: 4.5), p);
+      return;
+    }
+    if (RegExp(r'bell|alarm|alert|siren').hasMatch(s) || motion == KIconMotion.ring) {
+      for (final sign in [-1.0, 1.0]) {
+        canvas.drawArc(
+          Rect.fromCircle(center: c + Offset(sign * w * 0.2, 0), radius: w * (0.2 + (1 - fx) * 0.1)),
+          sign > 0 ? -0.7 : math.pi - 0.7,
+          1.4,
+          false,
+          p,
+        );
+      }
+      return;
+    }
+    if (RegExp(r'phone|call|mobile|smartphone').hasMatch(s)) {
+      canvas.drawArc(Rect.fromCircle(center: Offset(w * 0.68, size.height * 0.28), radius: w * 0.16), -math.pi / 2, math.pi / 2, false, p);
+      canvas.drawArc(Rect.fromCircle(center: Offset(w * 0.68, size.height * 0.28), radius: w * 0.24), -math.pi / 2, math.pi / 2, false, p..color = color.withValues(alpha: fx * 0.45));
+      return;
+    }
+    if (RegExp(r'mic|speaker|volume|audio|podcast|radio').hasMatch(s)) {
+      for (final dx in [-w * 0.36, w * 0.36]) {
+        canvas.drawLine(Offset(c.dx + dx, c.dy - 5), Offset(c.dx + dx, c.dy + 5), p);
+      }
+      return;
+    }
+    if (RegExp(r'headphone|headset|music|note').hasMatch(s)) {
+      canvas.drawCircle(Offset(w * 0.72, size.height * 0.26 - shift), 2.1, fill);
+      canvas.drawLine(Offset(w * 0.76, size.height * 0.26 - shift), Offset(w * 0.76, size.height * 0.12 - shift), p);
+      return;
+    }
+    if (RegExp(r'camera|image|photo|scan|qr|focus|crop|search').hasMatch(s)) {
+      final m = w * 0.16;
+      final l = w * 0.12;
+      canvas.drawLine(Offset(m, m), Offset(m + l, m), p);
+      canvas.drawLine(Offset(m, m), Offset(m, m + l), p);
+      canvas.drawLine(Offset(w - m, size.height - m), Offset(w - m - l, size.height - m), p);
+      canvas.drawLine(Offset(w - m, size.height - m), Offset(w - m, size.height - m - l), p);
+      return;
+    }
+    if (RegExp(r'moon|night').hasMatch(s)) {
+      canvas.drawLine(Offset(w * 0.76, size.height * 0.18), Offset(w * 0.76, size.height * 0.28), p);
+      canvas.drawLine(Offset(w * 0.71, size.height * 0.23), Offset(w * 0.81, size.height * 0.23), p);
+      return;
+    }
+    if (RegExp(r'snow|frost').hasMatch(s)) {
+      for (final pt in [Offset(w * 0.2, size.height * 0.24), Offset(w * 0.8, size.height * 0.26), Offset(w * 0.78, size.height * 0.76), Offset(w * 0.22, size.height * 0.74)]) {
+        canvas.drawCircle(pt, 1.5, fill);
+      }
+      return;
+    }
+    if (RegExp(r'cloud|leaf|wind|flag|feather').hasMatch(s)) {
+      final path = Path()
+        ..moveTo(w * 0.14, size.height * 0.34)
+        ..quadraticBezierTo(w * 0.28, size.height * 0.28, w * 0.42, size.height * 0.34);
+      canvas.drawPath(path, p);
+      return;
+    }
+    if (RegExp(r'arrow.*down|download|bottom').hasMatch(s)) {
+      canvas.drawLine(Offset(c.dx - 4, size.height * 0.14 + shift), Offset(c.dx - 4, size.height * 0.24 + shift), p);
+      canvas.drawLine(Offset(c.dx + 4, size.height * 0.14 + shift), Offset(c.dx + 4, size.height * 0.24 + shift), p);
+      return;
+    }
+    if (RegExp(r'arrow.*up|upload|top').hasMatch(s)) {
+      canvas.drawLine(Offset(c.dx - 4, size.height * 0.76 - shift), Offset(c.dx - 4, size.height * 0.86 - shift), p);
+      canvas.drawLine(Offset(c.dx + 4, size.height * 0.76 - shift), Offset(c.dx + 4, size.height * 0.86 - shift), p);
+      return;
+    }
+    if (motion == KIconMotion.fly || motion == KIconMotion.nudgeRight || motion == KIconMotion.nudgeLeft) {
+      final dir = motion == KIconMotion.nudgeLeft ? 1.0 : -1.0;
+      for (final dy in [-4.0, 4.0]) {
+        canvas.drawLine(c + Offset(dir * 8, dy), c + Offset(dir * (14 + shift), dy), p);
+      }
+      return;
+    }
+    if (motion == KIconMotion.zap) {
+      canvas.drawLine(Offset(w * 0.18, size.height * 0.3), Offset(w * 0.28, size.height * 0.38), p);
+      canvas.drawLine(Offset(w * 0.82, size.height * 0.66), Offset(w * 0.72, size.height * 0.58), p);
+      return;
+    }
+    // Clean glyph-only motion for all other icons (zero generic shared radial burst).
   }
 
   @override
-  bool shouldRepaint(_IconFxPainter old) => old.fx != fx || old.motion != motion || old.color != color;
+  bool shouldRepaint(_IconFxPainter old) => old.slug != slug || old.fx != fx || old.motion != motion || old.color != color;
 }

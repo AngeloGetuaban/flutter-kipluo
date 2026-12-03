@@ -1,3 +1,10 @@
+## 0.6.0
+
+- 43 new free bespoke multi-part icons, among them `KSavedCheckIcon`, `KMessageDotsIcon`, `KWindmillSpinIcon`, `KLightbulbGlowIcon`, `KGlobeSpinIcon`, `KRobotBotIcon`, `KLaptopOpenIcon`, `KPuzzleSnapIcon` and `KDiamondSparkleIcon`.
+- The icon pack grows from 2,000 to 6,000 icons. 400 of the new ones are free through `KipluoIcon.bySlug`; the rest install with `npx kipluo add <name> --flutter`. Kipluo now has 6,139 live icons, 1,078 of them free.
+- Icon accents follow the theme: softer accent, success and danger tints in dark mode and in the Minimal style, through the new `iconAccent`, `iconOk` and `iconBad` theme colours.
+- Ships `THIRD_PARTY_NOTICES.md` with the licences of the icon sets the pack glyphs come from (Lucide, Tabler Icons and Microsoft Fluent UI System Icons).
+
 ## 0.5.0
 
 - Full page sections, built to sit in your own product: `EditorialSplitHero` and `ShaderHorizonHero` heroes, `LiveBentoFeatures` and `TabbedFeatureMatrix` feature blocks, `ToggleTierPricing` and `SegmentedPlanPricing` pricing tables, and `CoverflowTestimonials` and `MarqueeTestimonials`.

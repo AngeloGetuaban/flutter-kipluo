@@ -10,6 +10,7 @@ import '../core/theme.dart';
 import 'bespoke_icons_v2.dart';
 import 'bespoke_icons_v3.dart';
 import 'bespoke_icons_v4.dart';
+import 'bespoke_icons_v5.dart';
 import 'icon_shell.dart';
 
 export 'bespoke_icons_v2.dart'
@@ -19,8 +20,9 @@ export 'bespoke_icons_v3.dart'
     show
         KUmbrellaPopIcon, KWifiPulseIcon, KRainCloudIcon, KDropPinIcon, kipluoBespokeV3Icons;
 export 'bespoke_icons_v4.dart';
+export 'bespoke_icons_v5.dart';
 
-/// Metadata for all 100 bespoke multi-part animated icons (16 v1 + 20 v2 + 8 v3 + 56 v4).
+/// Metadata for all 143 bespoke multi-part animated icons (16 v1 + 20 v2 + 8 v3 + 56 v4 + 43 v5).
 const List<({String slug, String title, KIconTier tier})> kipluoBespokeIcons = [
   (slug: 'bell-icon', title: 'Bell Icon', tier: KIconTier.free),
   (slug: 'heart-icon', title: 'Heart Icon', tier: KIconTier.free),
@@ -41,6 +43,7 @@ const List<({String slug, String title, KIconTier tier})> kipluoBespokeIcons = [
   ...kipluoBespokeV2Icons,
   ...kipluoBespokeV3Icons,
   ...kipluoBespokeV4Icons,
+  ...kipluoBespokeV5Icons,
 ];
 
 abstract class _BaseBespokeIcon extends StatefulWidget {
@@ -210,7 +213,7 @@ class _BellPainter extends CustomPainter {
       ..quadraticBezierTo(-w * 0.24, -w * 0.28, 0, -w * 0.28)
       ..quadraticBezierTo(w * 0.24, -w * 0.28, w * 0.28, w * 0.2)
       ..close();
-    canvas.drawPath(bell, Paint()..color = t.accent);
+    canvas.drawPath(bell, Paint()..color = t.iconAccent);
     canvas.drawPath(bell, Paint()..color = t.line..style = PaintingStyle.stroke..strokeWidth = 2.1..strokeJoin = StrokeJoin.round);
     canvas.drawCircle(Offset(rot * 0.14, w * 0.26), w * 0.08, Paint()..color = t.line);
     if (fx > 0.05) {
@@ -318,7 +321,7 @@ class _KStarPainter extends CustomPainter {
       i == 0 ? p.moveTo(math.cos(a) * r, math.sin(a) * r) : p.lineTo(math.cos(a) * r, math.sin(a) * r);
     }
     p.close();
-    canvas.drawPath(p, Paint()..color = t.accent);
+    canvas.drawPath(p, Paint()..color = t.iconAccent);
     canvas.drawPath(p, Paint()..color = t.line..style = PaintingStyle.stroke..strokeWidth = 2.1..strokeJoin = StrokeJoin.round);
     if (fx > 0.05) {
       for (var i = 0; i < 5; i++) {
@@ -404,7 +407,7 @@ class _KGearState extends _BespokeState<KGearIcon> {
       final a = (i / 8) * math.pi * 2;
       c.drawLine(Offset(math.cos(a) * r * 0.8, math.sin(a) * r * 0.8), Offset(math.cos(a) * r * 1.25, math.sin(a) * r * 1.25), Paint()..color = t.line..strokeWidth = 3.2..strokeCap = StrokeCap.round);
     }
-    c.drawCircle(Offset.zero, r * 0.9, Paint()..color = t.accent);
+    c.drawCircle(Offset.zero, r * 0.9, Paint()..color = t.iconAccent);
     c.drawCircle(Offset.zero, r * 0.9, Paint()..color = t.line..style = PaintingStyle.stroke..strokeWidth = 2.2);
     c.drawCircle(Offset.zero, r * 0.35, Paint()..color = t.surface);
     c.drawCircle(Offset.zero, r * 0.35, Paint()..color = t.line..style = PaintingStyle.stroke..strokeWidth = 1.8);

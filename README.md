@@ -2,7 +2,7 @@
 
 Interactive Flutter widgets with real spring physics, touch gestures and synthesized spatial sound. They keep behaving when people drag, fling, spam and interrupt them.
 
-This package is the free part of [Kipluo](https://kipluo.com): the engine plus 78 free widgets and loaders and 638 free animated icons. Premium widgets install as Dart source from [kipluo.com](https://kipluo.com/pricing).
+This package is the free part of [Kipluo](https://kipluo.com): the engine plus 78 free widgets and loaders and 1078 free animated icons. Premium widgets install as Dart source from [kipluo.com](https://kipluo.com/pricing).
 
 ```bash
 flutter pub add kipluo

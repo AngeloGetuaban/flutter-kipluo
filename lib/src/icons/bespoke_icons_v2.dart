@@ -214,7 +214,7 @@ class KHomeIcon extends _BespokeV2Icon {
             final w = sz.width * 0.34;
             c.drawRect(Rect.fromLTWH(-w * 0.65, -w * 0.1, w * 1.3, w * 0.9), Paint()..color = t.surface);
             c.drawRect(Rect.fromLTWH(-w * 0.65, -w * 0.1, w * 1.3, w * 0.9), Paint()..color = t.line..style = PaintingStyle.stroke..strokeWidth = 2);
-            c.drawRect(Rect.fromLTWH(-w * 0.2, w * 0.25, w * 0.4, w * 0.55), Paint()..color = t.accent);
+            c.drawRect(Rect.fromLTWH(-w * 0.2, w * 0.25, w * 0.4, w * 0.55), Paint()..color = t.iconAccent);
             c.drawPath(Path()..moveTo(-w, 0)..lineTo(0, -w * 0.85)..lineTo(w, 0), Paint()..color = t.line..style = PaintingStyle.stroke..strokeWidth = 2.4..strokeCap = StrokeCap.round);
           },
         );
@@ -234,7 +234,7 @@ class KFolderIcon extends _BespokeV2Icon {
           thirdPitch: 1.12,
           painterFn: (c, sz, _, _, _, t) {
             final w = sz.width * 0.36;
-            c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(-w, -w * 0.6, w * 2, w * 1.3), const Radius.circular(4)), Paint()..color = t.accent);
+            c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(-w, -w * 0.6, w * 2, w * 1.3), const Radius.circular(4)), Paint()..color = t.iconAccent);
             c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(-w, -w * 0.6, w * 2, w * 1.3), const Radius.circular(4)), Paint()..color = t.line..style = PaintingStyle.stroke..strokeWidth = 2);
           },
         );
@@ -254,7 +254,7 @@ class KCalendarIcon extends _BespokeV2Icon {
             c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(-w, -w * 0.7, w * 2, w * 1.5), const Radius.circular(4)), Paint()..color = t.surface);
             c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(-w, -w * 0.7, w * 2, w * 1.5), const Radius.circular(4)), Paint()..color = t.line..style = PaintingStyle.stroke..strokeWidth = 2);
             c.drawLine(Offset(-w, -w * 0.25), Offset(w, -w * 0.25), Paint()..color = t.line..strokeWidth = 2);
-            c.drawCircle(Offset(0, w * 0.3), w * 0.25, Paint()..color = t.accent);
+            c.drawCircle(Offset(0, w * 0.3), w * 0.25, Paint()..color = t.iconAccent);
           },
         );
 }
@@ -273,7 +273,7 @@ class KClockIcon extends _BespokeV2Icon {
           thirdPitch: 1.08,
           painterFn: (c, sz, _, _, _, t) {
             final r = sz.width * 0.36;
-            c.drawCircle(Offset.zero, r, Paint()..color = t.accent);
+            c.drawCircle(Offset.zero, r, Paint()..color = t.iconAccent);
             c.drawCircle(Offset.zero, r, Paint()..color = t.line..style = PaintingStyle.stroke..strokeWidth = 2.1);
             c.drawPath(Path()..moveTo(0, -r * 0.55)..lineTo(0, 0)..lineTo(r * 0.4, 0), Paint()..color = t.line..style = PaintingStyle.stroke..strokeWidth = 2.2..strokeCap = StrokeCap.round);
           },
@@ -294,7 +294,7 @@ class KEyeIcon extends _BespokeV2Icon {
             final p = Path()..moveTo(-w, 0)..quadraticBezierTo(0, -w * 0.7, w, 0)..quadraticBezierTo(0, w * 0.7, -w, 0);
             c.drawPath(p, Paint()..color = t.surface);
             c.drawPath(p, Paint()..color = t.line..style = PaintingStyle.stroke..strokeWidth = 2);
-            c.drawCircle(Offset.zero, w * 0.3, Paint()..color = t.accent);
+            c.drawCircle(Offset.zero, w * 0.3, Paint()..color = t.iconAccent);
             c.drawCircle(Offset.zero, w * 0.3, Paint()..color = t.line..style = PaintingStyle.stroke..strokeWidth = 1.8);
           },
         );
@@ -312,7 +312,7 @@ class KThumbsUpIcon extends _BespokeV2Icon {
           painterFn: (c, sz, _, _, _, t) {
             final w = sz.width * 0.32;
             c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(-w * 0.9, -w * 0.1, w * 0.45, w * 0.95), const Radius.circular(3)), Paint()..color = t.surface);
-            c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(-w * 0.35, -w * 0.4, w * 1.1, w * 1.25), const Radius.circular(5)), Paint()..color = t.accent);
+            c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(-w * 0.35, -w * 0.4, w * 1.1, w * 1.25), const Radius.circular(5)), Paint()..color = t.iconAccent);
             c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(-w * 0.35, -w * 0.4, w * 1.1, w * 1.25), const Radius.circular(5)), Paint()..color = t.line..style = PaintingStyle.stroke..strokeWidth = 2);
           },
         );
